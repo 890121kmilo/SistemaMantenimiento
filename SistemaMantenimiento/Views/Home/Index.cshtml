@@ -1,0 +1,59 @@
+﻿@model SistemaMantenimiento.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="mb-4">Sistema de Mantenimiento</h1>
+
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Clientes</h5>
+                <h2>@Model.TotalClientes</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Equipos</h5>
+                <h2>@Model.TotalEquipos</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Mantenimientos</h5>
+                <h2>@Model.TotalMantenimientos</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<hr />
+
+<h3>Próximos Mantenimientos</h3>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Equipo</th>
+            <th>Próxima Visita</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.ProximosMantenimientos)
+        {
+            <tr>
+                <td>@item.Equipo</td>
+                <td>@item.ProximaVisita?.ToString("dd/MM/yyyy")</td>
+            </tr>
+        }
+    </tbody>
+</table>
